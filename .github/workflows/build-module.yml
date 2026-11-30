@@ -1,8 +1,5 @@
 name: Create Release on Tag
 
-env:
-  FORCE: 1
-
 on:
   push:
     tags:
@@ -84,10 +81,10 @@ jobs:
       - name: Checkout AWG source code
         uses: actions/checkout@v4
 
-      - name: Install Python dependencies
+      - name: Install dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y python3-pyelftools
+          sudo apt-get install -y python3-pyelftools coreutils
 
       - name: Cache OpenWrt SDK
         id: cache-sdk
