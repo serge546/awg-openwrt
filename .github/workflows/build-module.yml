@@ -81,10 +81,15 @@ jobs:
       - name: Checkout AWG source code
         uses: actions/checkout@v4
 
-      - name: Install dependencies
+      - name: Install Python dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y python3-pyelftools coreutils
+          sudo apt-get install -y python3-pyelftools
+
+      - name: Switch to GNU coreutils
+        run: |
+          sudo apt-get remove -y --allow-remove-essential coreutils-from-uutils
+          sudo apt-get install -y coreutils-from-gnu
 
       - name: Cache OpenWrt SDK
         id: cache-sdk
