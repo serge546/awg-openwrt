@@ -2,6 +2,12 @@
 
 # Пакеты amneziawg для роутеров с прошивкой OpenWRT
 
+## В этом форке
+
+Сборка AWG 3.1 для старых версий OpenWRT 23.05.x.
+
+Исправлены ошибки сборки под выбранную платформу. Проверено для 23.05.2 ramips mt76x8 по способу автора через Github actions.
+
 ## Custom package feed (GitHub Pages)
 
 Репозиторий также публикует полноценный [OpenWRT package feed](https://slava-shchipunov.github.io/awg-openwrt/)
