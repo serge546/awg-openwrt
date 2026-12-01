@@ -27,7 +27,7 @@ on:
 
 jobs:
   generate-config:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-22.04
     outputs:
       job-config: ${{ steps.generate-config.outputs.job-config }}
     steps:
@@ -70,7 +70,7 @@ jobs:
 
   build:
     name: "v${{ matrix.build_env.tag }} - ${{ matrix.build_env.pkgarch}} :: ${{ matrix.build_env.target}}/${{ matrix.build_env.subtarget}} build"
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-22.04
     needs: generate-config
     strategy:
       matrix:
@@ -85,11 +85,6 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y python3-pyelftools
-
-      - name: Switch to GNU coreutils
-        run: |
-          sudo apt-get remove -y --allow-remove-essential coreutils-from-uutils
-          sudo apt-get install -y coreutils-from-gnu
 
       - name: Cache OpenWrt SDK
         id: cache-sdk
